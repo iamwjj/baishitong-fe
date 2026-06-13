@@ -1,0 +1,29 @@
+{
+  "name": "baishitong-fe",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": [
+    "packages/shared",
+    "apps/miniapp",
+    "apps/admin",
+    "server"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "miniapp:dev:weapp": "npm --workspace apps/miniapp run dev:weapp",
+    "miniapp:dev:h5": "npm --workspace apps/miniapp run dev:h5",
+    "miniapp:build:weapp": "npm --workspace apps/miniapp run build:weapp",
+    "miniapp:build:h5": "npm --workspace apps/miniapp run build:h5",
+    "admin:dev": "npm --workspace apps/admin run dev",
+    "admin:build": "npm --workspace apps/admin run build",
+    "server:dev": "npm --workspace server run dev"
+  },
+  "devDependencies": {
+    "@babel/preset-react": "^7.24.1",
+    "babel-preset-taro": "4.2.0",
+    "lodash": "^4.17.21",
+    "typescript": "^5.8.0",
+    "vitest": "^3.2.0",
+    "webpack": "5.91.0"
+  }
+}

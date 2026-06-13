@@ -1,0 +1,11 @@
+{
+  "name": "@baishitong/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./domain": "./src/domain.ts",
+    "./quota": "./src/quota.ts",
+    "./validation": "./src/validation.ts"
+  }
+}

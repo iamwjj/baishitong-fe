@@ -1,0 +1,50 @@
+:root,
+page {
+  --bst-primary: #5ba7f7;
+  --bst-primary-strong: #2478d4;
+  --bst-primary-soft: #e8f3ff;
+  --bst-bg: #f3f8ff;
+  --bst-surface: #ffffff;
+  --bst-text: #172033;
+  --bst-muted: #6b7a90;
+  --bst-border: #dbeafe;
+  --bst-radius: 16px;
+}
+
+page {
+  min-height: 100%;
+  background: var(--bst-bg);
+  color: var(--bst-text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.bst-page {
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 24px;
+  background: var(--bst-bg);
+}
+
+.bst-shell-placeholder {
+  box-sizing: border-box;
+  margin: 48px auto 0;
+  max-width: 560px;
+  border: 1px solid var(--bst-border);
+  border-radius: var(--bst-radius);
+  background: var(--bst-surface);
+  padding: 28px;
+  box-shadow: 0 12px 32px rgba(91, 167, 247, 0.12);
+}
+
+.bst-shell-title {
+  margin-bottom: 12px;
+  color: var(--bst-primary-strong);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.bst-shell-desc {
+  color: var(--bst-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}

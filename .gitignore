@@ -2,3 +2,4 @@
 node_modules
 apps/miniapp/dist/
 apps/miniapp/.swc/
+apps/admin/dist/

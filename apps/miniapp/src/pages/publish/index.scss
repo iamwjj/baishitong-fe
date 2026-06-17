@@ -243,6 +243,10 @@
   box-shadow: 0 16rpx 30rpx rgba(31, 136, 255, 0.26);
 }
 
+.submit-button-disabled {
+  opacity: 0.72;
+}
+
 .submit-helper {
   max-width: 720rpx;
   margin: 0 auto 10rpx;

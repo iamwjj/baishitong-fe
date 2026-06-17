@@ -1,5 +1,8 @@
+import { useEffect, useState } from "react";
+import type { UserProfile } from "@baishitong/shared/domain";
 import { Image, Text, View } from "@tarojs/components";
 import Taro from "@tarojs/taro";
+import { bindWechatPhone, getCurrentUser } from "../../services/user";
 import "./index.scss";
 
 const menuItems = [
@@ -19,6 +22,37 @@ function goPublish() {
 }
 
 export default function MinePage() {
+  const [user, setUser] = useState<UserProfile>({
+    userId: "local",
+    nickname: "同乡用户",
+    phoneBound: false,
+    pointsBalance: 0,
+    status: "normal"
+  });
+
+  async function loadUser() {
+    try {
+      const result = await getCurrentUser();
+      setUser(result.user);
+    } catch (error) {
+      Taro.showToast({ title: error instanceof Error ? error.message : "用户信息加载失败", icon: "none" });
+    }
+  }
+
+  async function handleBindPhone() {
+    try {
+      const result = await bindWechatPhone("mock-phone-code-3800");
+      setUser(result.user);
+      Taro.showToast({ title: "手机号已绑定", icon: "success" });
+    } catch (error) {
+      Taro.showToast({ title: error instanceof Error ? error.message : "绑定失败", icon: "none" });
+    }
+  }
+
+  useEffect(() => {
+    loadUser();
+  }, []);
+
   return (
     <View className="mine-page">
       <View className="mine-header">
@@ -27,13 +61,15 @@ export default function MinePage() {
             <Image
               className="profile-avatar"
               mode="aspectFill"
-              src="https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=160&q=80"
+              src={user.avatar || "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=160&q=80"}
             />
             <View className="profile-copy">
-              <View className="profile-name">同乡用户</View>
-              <View className="profile-status">微信手机号待绑定</View>
+              <View className="profile-name">{user.nickname}</View>
+              <View className="profile-status">
+                {user.phoneBound ? `已绑定 ${user.phone || ""}` : "微信手机号待绑定"}
+              </View>
             </View>
-            <View className="profile-tag">MVP</View>
+            <View className="profile-tag">{user.status === "normal" ? "正常" : "受限"}</View>
           </View>
 
           <View className="profile-stats">
@@ -43,7 +79,7 @@ export default function MinePage() {
             </View>
             <View className="stat-divider" />
             <View className="stat-item">
-              <View className="stat-value">120</View>
+              <View className="stat-value">{user.pointsBalance}</View>
               <View className="stat-label">我的积分</View>
             </View>
             <View className="stat-divider" />
@@ -60,9 +96,9 @@ export default function MinePage() {
           <View className="action-title">获取联系次数</View>
           <View className="action-desc">MVP 阶段由运营手动发放</View>
         </View>
-        <View className="action-card">
+        <View className="action-card" onClick={handleBindPhone}>
           <View className="action-title">绑定手机号</View>
-          <View className="action-desc">用于提升联系可信度</View>
+          <View className="action-desc">{user.phoneBound ? "已完成绑定" : "用于提升联系可信度"}</View>
         </View>
       </View>
 

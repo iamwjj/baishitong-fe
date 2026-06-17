@@ -7,7 +7,7 @@ export async function request<T>(options: {
   method?: "GET" | "POST" | "PUT" | "DELETE";
   data?: unknown;
 }): Promise<T> {
-  const token = Taro.getStorageSync("token");
+  const token = Taro.getStorageSync("token") || "dev-token";
 
   const response = await Taro.request<T>({
     url: `${API_BASE_URL}${options.url}`,
@@ -19,7 +19,8 @@ export async function request<T>(options: {
   });
 
   if (response.statusCode < 200 || response.statusCode >= 300) {
-    throw new Error(typeof response.data === "string" ? response.data : "请求失败");
+    const data = response.data as { message?: string } | string;
+    throw new Error(typeof data === "string" ? data : data.message || "请求失败");
   }
 
   return response.data;

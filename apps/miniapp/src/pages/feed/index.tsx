@@ -1,58 +1,11 @@
+import { useEffect, useState } from "react";
+import type { RidePost } from "@baishitong/shared/domain";
 import { Image, Text, View } from "@tarojs/components";
 import Taro from "@tarojs/taro";
+import { unlockContact } from "../../services/contact";
+import { listApprovedPosts } from "../../services/posts";
+import { reportPost } from "../../services/reports";
 import "./index.scss";
-
-interface RideItem {
-  id: string;
-  type: "车找人" | "人找车";
-  typeTone: "blue" | "green";
-  route: string;
-  time: string;
-  info: string;
-  note: string;
-  author: string;
-  publishedAt: string;
-  avatar: string;
-}
-
-const rides: RideItem[] = [
-  {
-    id: "ride-1",
-    type: "车找人",
-    typeTone: "blue",
-    route: "桐乡市区 → 杭州东站",
-    time: "明天 18:30",
-    info: "还有2个座，可带小件行李",
-    note: "走高速，大约1.5小时",
-    author: "小陈",
-    publishedAt: "1小时前发布",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&q=80"
-  },
-  {
-    id: "ride-2",
-    type: "人找车",
-    typeTone: "green",
-    route: "杭州东站 → 老家县城",
-    time: "今晚 20:00",
-    info: "1人，时间可商量",
-    note: "想找顺路车，少量行李",
-    author: "阿敏",
-    publishedAt: "12分钟前发布",
-    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80"
-  },
-  {
-    id: "ride-3",
-    type: "车找人",
-    typeTone: "blue",
-    route: "县城客运站 → 上海虹桥",
-    time: "周六 09:00",
-    info: "还剩1座",
-    note: "可在高速口上车",
-    author: "老周",
-    publishedAt: "30分钟前发布",
-    avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80"
-  }
-];
 
 function goToPublish() {
   Taro.navigateTo({ url: "/pages/publish/index" });
@@ -62,7 +15,55 @@ function goToMine() {
   Taro.navigateTo({ url: "/pages/mine/index" });
 }
 
+function formatPublishedAt(createdAt: string) {
+  const minutes = Math.max(1, Math.floor((Date.now() - new Date(createdAt).getTime()) / 60000));
+  if (minutes < 60) return `${minutes}分钟前发布`;
+  if (minutes < 1440) return `${Math.floor(minutes / 60)}小时前发布`;
+  return `${Math.floor(minutes / 1440)}天前发布`;
+}
+
 export default function FeedPage() {
+  const [posts, setPosts] = useState<RidePost[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  async function loadPosts() {
+    setLoading(true);
+    try {
+      const result = await listApprovedPosts();
+      setPosts(result.items);
+    } catch (error) {
+      Taro.showToast({ title: error instanceof Error ? error.message : "加载失败", icon: "none" });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleContact(post: RidePost) {
+    try {
+      const contact = await unlockContact(post.postId);
+      Taro.showModal({
+        title: "联系方式",
+        content: `手机号：${contact.contactPhone}${contact.contactWechat ? `\n微信号：${contact.contactWechat}` : ""}\n\n出行前请先核实身份与行程。`,
+        showCancel: false
+      });
+    } catch (error) {
+      Taro.showToast({ title: error instanceof Error ? error.message : "暂时无法联系", icon: "none" });
+    }
+  }
+
+  async function handleReport(post: RidePost) {
+    try {
+      await reportPost({ postId: post.postId, reason: "other", detail: "用户从首页快捷举报" });
+      Taro.showToast({ title: "已收到举报", icon: "success" });
+    } catch (error) {
+      Taro.showToast({ title: error instanceof Error ? error.message : "举报失败", icon: "none" });
+    }
+  }
+
+  useEffect(() => {
+    loadPosts();
+  }, []);
+
   return (
     <View className="feed-page">
       <View className="feed-header">
@@ -94,32 +95,36 @@ export default function FeedPage() {
       </View>
 
       <View className="ride-list">
-        {rides.map((ride) => (
-          <View className="ride-card" key={ride.id}>
+        {loading && <View className="feed-empty">正在加载顺风车信息...</View>}
+        {!loading && posts.length === 0 && <View className="feed-empty">暂无顺风车信息，来发布第一条吧。</View>}
+        {!loading && posts.map((post) => (
+          <View className="ride-card" key={post.postId}>
             <View className="ride-card-top">
-              <View className={`ride-type ride-type-${ride.typeTone}`}>{ride.type}</View>
-              <View className="report-link">举报</View>
+              <View className={`ride-type ride-type-${post.rideType === "driver_offer" ? "blue" : "green"}`}>
+                {post.rideType === "driver_offer" ? "车找人" : "人找车"}
+              </View>
+              <View className="report-link" onClick={() => handleReport(post)}>举报</View>
             </View>
 
-            <View className="ride-route">{ride.route}</View>
+            <View className="ride-route">{post.origin} → {post.destination}</View>
 
             <View className="ride-meta">
-              <Text className="ride-time">{ride.time}</Text>
+              <Text className="ride-time">{post.departureTime}</Text>
               <Text className="ride-separator">|</Text>
-              <Text>{ride.info}</Text>
+              <Text>{post.rideType === "driver_offer" ? "车主发布，可联系确认座位" : "乘客发布，可联系确认同行"}</Text>
             </View>
 
-            <View className="ride-note">{ride.note}</View>
+            <View className="ride-note">{post.content}</View>
 
             <View className="ride-footer">
               <View className="author">
-                <Image className="author-avatar" mode="aspectFill" src={ride.avatar} />
+                <Image className="author-avatar" mode="aspectFill" src={post.authorAvatar || ""} />
                 <View>
-                  <View className="author-name">{ride.author}</View>
-                  <View className="author-time">{ride.publishedAt}</View>
+                  <View className="author-name">{post.authorNickname}</View>
+                  <View className="author-time">{formatPublishedAt(post.createdAt)}</View>
                 </View>
               </View>
-              <View className="contact-button">
+              <View className="contact-button" onClick={() => handleContact(post)}>
                 <Text className="contact-lock">锁</Text>
                 <Text>联系TA</Text>
               </View>

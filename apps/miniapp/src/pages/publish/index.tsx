@@ -44,6 +44,8 @@ export default function PublishPage() {
   const content = [seatInfo, luggageInfo, remark].filter(Boolean).join("，");
 
   async function handleSubmit() {
+    if (submitting) return;
+
     const input = {
       rideType,
       origin,

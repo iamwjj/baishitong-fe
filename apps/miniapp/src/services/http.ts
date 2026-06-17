@@ -1,6 +1,7 @@
 import Taro from "@tarojs/taro";
 
-const API_BASE_URL = process.env.TARO_APP_API_BASE_URL || "http://localhost:3000";
+const API_BASE_URL =
+  (typeof process !== "undefined" && process.env?.TARO_APP_API_BASE_URL) || "http://localhost:3000";
 
 export async function request<T>(options: {
   url: string;

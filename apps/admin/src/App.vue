@@ -47,6 +47,13 @@ const activeTitle = computed(() => {
           <div class="page-title">{{ activeTitle }}</div>
           <div class="page-subtitle">顺风车 MVP 内容、用户与积分运营</div>
         </div>
+        <div class="header-actions">
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            本地联调
+          </div>
+          <div class="date-pill">MVP 阶段</div>
+        </div>
       </a-layout-header>
       <a-layout-content class="admin-content">
         <ReviewQueue v-if="activeKey === 'review'" />

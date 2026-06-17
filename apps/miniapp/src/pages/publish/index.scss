@@ -3,7 +3,7 @@
 .publish-page {
   min-height: 100vh;
   box-sizing: border-box;
-  padding: 32rpx 24rpx 280rpx;
+  padding: 32rpx 24rpx calc(318rpx + env(safe-area-inset-bottom));
   background: linear-gradient(180deg, #e9f6ff 0%, #f4f8ff 260rpx, #f4f8ff 100%);
   color: var(--bst-text);
 }
@@ -221,10 +221,10 @@
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 160rpx;
+  bottom: calc(124rpx + env(safe-area-inset-bottom));
   z-index: 18;
   box-sizing: border-box;
-  padding: 18rpx 24rpx 12rpx;
+  padding: 14rpx 24rpx 16rpx;
   background: linear-gradient(180deg, rgba(244, 248, 255, 0) 0%, rgba(244, 248, 255, 0.96) 30%, #f4f8ff 100%);
 }
 
@@ -247,6 +247,14 @@
   opacity: 0.72;
 }
 
+.submit-button:active,
+.type-option:active,
+.quick-time:active,
+.tab-item:active,
+.publish-tab:active {
+  opacity: 0.72;
+}
+
 .submit-helper {
   max-width: 720rpx;
   margin: 0 auto 10rpx;
@@ -265,9 +273,9 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-around;
-  height: 136rpx;
+  height: 124rpx;
   box-sizing: border-box;
-  padding: 34rpx 46rpx calc(env(safe-area-inset-bottom) + 14rpx);
+  padding: 24rpx 46rpx calc(env(safe-area-inset-bottom) + 12rpx);
   background: rgba(255, 255, 255, 0.96);
   border-top: 1rpx solid rgba(218, 226, 236, 0.72);
   box-shadow: 0 -10rpx 30rpx rgba(15, 61, 112, 0.08);
@@ -276,9 +284,9 @@
 .tabbar-cradle {
   position: absolute;
   left: 50%;
-  top: -24rpx;
-  width: 108rpx;
-  height: 62rpx;
+  top: -18rpx;
+  width: 104rpx;
+  height: 54rpx;
   border-radius: 0 0 62rpx 62rpx;
   background: #ffffff;
   transform: translateX(-50%);
@@ -294,7 +302,7 @@
   flex-direction: column;
   justify-content: flex-end;
   min-width: 112rpx;
-  min-height: 88rpx;
+  min-height: 78rpx;
   color: #6f7785;
   font-size: 24rpx;
   line-height: 1.2;
@@ -359,16 +367,16 @@
 
 .publish-tab {
   justify-content: flex-start;
-  transform: translateY(-32rpx);
+  transform: translateY(-22rpx);
 }
 
 .publish-button {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 80rpx;
-  height: 80rpx;
-  border: 7rpx solid #ffffff;
+  width: 76rpx;
+  height: 76rpx;
+  border: 6rpx solid #ffffff;
   border-radius: 50%;
   background: linear-gradient(180deg, #3496ff 0%, #1677ee 100%);
   color: #ffffff;
@@ -401,7 +409,7 @@
 }
 
 .publish-label {
-  margin-top: 6rpx;
+  margin-top: 4rpx;
   color: #1f88ff;
   font-size: 24rpx;
   font-weight: 700;

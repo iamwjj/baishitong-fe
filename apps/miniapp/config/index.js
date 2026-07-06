@@ -13,7 +13,12 @@ const config = defineConfig({
   sourceRoot: "src",
   outputRoot: "dist",
   framework: "react",
-  compiler: "webpack5",
+  compiler: {
+    type: "webpack5",
+    prebundle: {
+      enable: false
+    }
+  },
   plugins: ["@tarojs/plugin-platform-weapp", "@tarojs/plugin-platform-h5"],
   alias: {
     "@": "src"

@@ -3,6 +3,7 @@ import type { UserProfile } from "@baishitong/shared/domain";
 import { Image, Text, View } from "@tarojs/components";
 import Taro from "@tarojs/taro";
 import { bindWechatPhone, getCurrentUser } from "../../services/user";
+import CustomBar from "../../components/CustomBar";
 import "./index.scss";
 
 const menuItems = [
@@ -12,14 +13,6 @@ const menuItems = [
   { title: "安全指南", desc: "出行前核实与沟通建议" },
   { title: "意见反馈", desc: "告诉我们哪里需要改进" }
 ];
-
-function goHome() {
-  Taro.navigateTo({ url: "/pages/feed/index" });
-}
-
-function goPublish() {
-  Taro.navigateTo({ url: "/pages/publish/index" });
-}
 
 export default function MinePage() {
   const [user, setUser] = useState<UserProfile>({
@@ -120,32 +113,7 @@ export default function MinePage() {
         <View className="note-desc">联系前先说明身份、路线和费用，线下出行请自行确认安全。</View>
       </View>
 
-      <View className="custom-tabbar">
-        <View className="tabbar-cradle" />
-        <View className="tab-item" onClick={goHome}>
-          <View className="tab-icon tab-icon-home">
-            <View className="home-roof" />
-            <View className="home-body" />
-          </View>
-          <Text>首页</Text>
-        </View>
-        <View className="publish-tab" onClick={goPublish}>
-          <View className="publish-button">
-            <View className="publish-plus">
-              <View className="plus-line plus-line-horizontal" />
-              <View className="plus-line plus-line-vertical" />
-            </View>
-          </View>
-          <Text className="publish-label">发布</Text>
-        </View>
-        <View className="tab-item tab-item-active">
-          <View className="tab-icon tab-icon-user">
-            <View className="user-head" />
-            <View className="user-body" />
-          </View>
-          <Text>我的</Text>
-        </View>
-      </View>
+      <CustomBar active="mine" />
     </View>
   );
 }

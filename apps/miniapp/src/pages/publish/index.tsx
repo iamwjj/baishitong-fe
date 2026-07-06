@@ -2,17 +2,10 @@ import { useState } from "react";
 import { Input, Text, Textarea, View } from "@tarojs/components";
 import Taro from "@tarojs/taro";
 import { createRidePost } from "../../services/posts";
+import CustomBar from "../../components/CustomBar";
 import "./index.scss";
 
 const quickTimes = ["今天", "明天", "后天"];
-
-function goHome() {
-  Taro.navigateTo({ url: "/pages/feed/index" });
-}
-
-function goMine() {
-  Taro.navigateTo({ url: "/pages/mine/index" });
-}
 
 function validatePublishInput(input: {
   origin: string;
@@ -221,32 +214,7 @@ export default function PublishPage() {
         </View>
       </View>
 
-      <View className="custom-tabbar">
-        <View className="tabbar-cradle" />
-        <View className="tab-item" onClick={goHome}>
-          <View className="tab-icon tab-icon-home">
-            <View className="home-roof" />
-            <View className="home-body" />
-          </View>
-          <Text>首页</Text>
-        </View>
-        <View className="publish-tab publish-tab-active">
-          <View className="publish-button">
-            <View className="publish-plus">
-              <View className="plus-line plus-line-horizontal" />
-              <View className="plus-line plus-line-vertical" />
-            </View>
-          </View>
-          <Text className="publish-label">发布</Text>
-        </View>
-        <View className="tab-item" onClick={goMine}>
-          <View className="tab-icon tab-icon-user">
-            <View className="user-head" />
-            <View className="user-body" />
-          </View>
-          <Text>我的</Text>
-        </View>
-      </View>
+      <CustomBar active="publish" />
     </View>
   );
 }

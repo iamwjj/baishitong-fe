@@ -5,15 +5,8 @@ import Taro from "@tarojs/taro";
 import { unlockContact } from "../../services/contact";
 import { listApprovedPosts } from "../../services/posts";
 import { reportPost } from "../../services/reports";
+import CustomBar from "../../components/CustomBar";
 import "./index.scss";
-
-function goToPublish() {
-  Taro.navigateTo({ url: "/pages/publish/index" });
-}
-
-function goToMine() {
-  Taro.navigateTo({ url: "/pages/mine/index" });
-}
 
 function formatPublishedAt(createdAt: string) {
   const minutes = Math.max(1, Math.floor((Date.now() - new Date(createdAt).getTime()) / 60000));
@@ -133,32 +126,7 @@ export default function FeedPage() {
         ))}
       </View>
 
-      <View className="custom-tabbar">
-        <View className="tabbar-cradle" />
-        <View className="tab-item tab-item-active">
-          <View className="tab-icon tab-icon-home">
-            <View className="home-roof" />
-            <View className="home-body" />
-          </View>
-          <Text>首页</Text>
-        </View>
-        <View className="publish-tab" onClick={goToPublish}>
-          <View className="publish-button">
-            <View className="publish-plus">
-              <View className="plus-line plus-line-horizontal" />
-              <View className="plus-line plus-line-vertical" />
-            </View>
-          </View>
-          <Text className="publish-label">发布</Text>
-        </View>
-        <View className="tab-item" onClick={goToMine}>
-          <View className="tab-icon tab-icon-user">
-            <View className="user-head" />
-            <View className="user-body" />
-          </View>
-          <Text>我的</Text>
-        </View>
-      </View>
+      <CustomBar active="feed" />
     </View>
   );
 }
